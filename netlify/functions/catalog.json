@@ -1,0 +1,15 @@
+{
+  "_note": "match is a lowercase phrase found in the Stripe product name. file is the object name in the private Supabase bucket 'patterns'.",
+  "patterns": [
+    { "slug": "lamp-unto-my-feet",     "match": "lamp unto my feet",     "file": "01_Lamp_Unto_My_Feet_Quilt_Pattern.pdf" },
+    { "slug": "jacobs-ladder",         "match": "jacob",                 "file": "02_Jacobs_Ladder_Quilt_Pattern.pdf" },
+    { "slug": "fruits-of-the-spirit",  "match": "fruits of the spirit",  "file": "03_Fruits_of_the_Spirit_Garden_Quilt_Pattern.pdf" },
+    { "slug": "seven-days-of-creation","match": "seven days of creation","file": "04_Seven_Days_of_Creation_Quilt_Pattern.pdf" },
+    { "slug": "star-of-bethlehem",     "match": "star of bethlehem",     "file": "05_Star_of_Bethlehem_Quilt_Pattern.pdf" },
+    { "slug": "tree-of-life",          "match": "tree of life",          "file": "06_Tree_of_Life_Quilt_Pattern.pdf" },
+    { "slug": "stained-glass-sanctuary","match": "stained glass sanctuary","file": "07_Stained_Glass_Sanctuary_Quilt_Pattern.pdf" },
+    { "slug": "anchor-of-hope",        "match": "anchor of hope",        "file": "08_Anchor_of_Hope_Quilt_Pattern.pdf" },
+    { "slug": "rose-window",           "match": "rose window",           "file": "09_Rose_Window_Quilt_Pattern.pdf" },
+    { "slug": "covenant-rainbow",      "match": "covenant rainbow",      "file": "10_Covenant_Rainbow_Quilt_Pattern.pdf" }
+  ]
+}
