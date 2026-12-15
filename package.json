@@ -1,0 +1,12 @@
+{
+  "name": "peaceful-creations",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "build": "node scripts/build.mjs",
+    "tick": "node agents/orchestrator.mjs",
+    "backup": "node agents/backup.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

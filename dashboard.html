@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | Peaceful Creation Patterns</title>
+<meta name="description" content="Business dashboard.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://peacefulcreations.store/dashboard.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#efe8da">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dashboard | Peaceful Creation Patterns">
+<meta property="og:description" content="Business dashboard.">
+<meta property="og:url" content="https://peacefulcreations.store/dashboard.html">
+<meta property="og:image" content="https://peacefulcreations.store/assets/hero-ending.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/fraunces-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><style>.rv{opacity:1;transform:none}.feat li{opacity:1;transform:none}.hero{display:none}.hero-static{display:block}</style></noscript>
+</head>
+<body>
+<svg class="defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo" viewBox="0 0 90 90"><g stroke="#efe8da" stroke-opacity=".5" stroke-width=".55" stroke-dasharray="1.8 1.5" stroke-linejoin="round"><polygon points="0,0 90,0 90,90 0,90" fill="#0b0e2a"/><polygon points="0,0 30,0 30,30 0,30" fill="#c4a052"/><polygon points="60,0 90,0 90,30 60,30" fill="#c4a052"/><polygon points="0,60 30,60 30,90 0,90" fill="#c4a052"/><polygon points="60,60 90,60 90,90 60,90" fill="#c4a052"/><polygon points="30,30 60,30 60,60 30,60" fill="#efe8da"/><polygon points="30,30 60,30 45,0" fill="#2a3380"/><polygon points="30,60 60,60 45,90" fill="#2a3380"/><polygon points="30,30 30,60 0,45" fill="#2a3380"/><polygon points="60,30 60,60 90,45" fill="#2a3380"/></g></symbol></svg>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="env" aria-hidden="true"><i></i><i></i></div>
+<svg class="thread" aria-hidden="true" focusable="false"><path id="threadPath" d="M0 0"/></svg>
+<header class="site-header" id="siteHeader"><div class="bar">
+<a class="brand" href="index.html" aria-label="Peaceful Creation Patterns, home"><svg   viewBox="0 0 90 90" aria-hidden="true" focusable="false"><use href="#logo"/></svg><span>Peaceful Creation Patterns</span></a>
+<button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><span></span><span></span></button>
+<nav id="mainNav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="patterns.html">Patterns</a></li><li><a href="tutorials.html">Tutorials</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><section class="center-page"><div class="wrap">
+<p class="eyebrow">Peaceful Creation Patterns</p><h1>How the shop is doing</h1>
+<form id="login" style="margin:1.5rem 0"><label for="pp">Passphrase</label><br><input id="pp" type="password" autocomplete="current-password" style="padding:.6rem;min-width:16rem"> <button class="btn" type="submit">Open</button><p id="err" class="fine"></p></form>
+<div id="view" hidden>
+<div id="tiles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem;margin:1rem 0"></div>
+<p id="killmsg"></p>
+<h2>Patterns</h2><div id="prods"></div>
+<h2>Share an idea</h2><form id="ideaform"><textarea id="idea" rows="3" style="width:100%;max-width:36rem;padding:.6rem" placeholder="A pattern, a scripture, a color, anything."></textarea><br><button class="btn" type="submit">Send idea</button> <span id="ideamsg" class="fine"></span></form>
+<h2>Recent activity</h2><div id="jobs" class="fine"></div>
+<div id="admin" hidden><h2>Emergency stop</h2><p class="fine">Stops new patterns, publishing, marketing and money jobs. Checkout and downloads for customers keep working.</p><button class="btn ghost" id="killbtn" type="button"></button></div>
+</div>
+</div></section></main>
+<script>
+(function(){
+var pass=null,kill=false;
+function api(opts){opts=opts||{};opts.headers=Object.assign({'x-passphrase':pass,'content-type':'application/json'},opts.headers);return fetch('/api/dashboard',opts).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});});}
+function money(c){return '$'+((c||0)/100).toFixed(2);}
+function t(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;}
+function render(j){
+ document.getElementById('login').hidden=true;document.getElementById('view').hidden=false;
+ var s=j.summary||{},tiles=[['Orders today',s.orders_today],['Sales today',money(s.revenue_today)],['Orders this month',s.orders_month],['Sales this month',money(s.revenue_month)],['Costs this month',money(s.expenses_month)],['Profit this month',money(s.net_profit_month)],['Patterns for sale',s.published_patterns],['Best seller',s.best_seller||'none yet']];
+ document.getElementById('tiles').innerHTML=tiles.map(function(x){return '<div style="border:1px solid #c9bfa8;border-radius:.6rem;padding:.8rem"><div class="fine">'+t(x[0])+'</div><strong style="font-size:1.4rem">'+t(x[1])+'</strong></div>';}).join('');
+ kill=j.kill&&j.kill.enabled;document.getElementById('killmsg').textContent=kill?'EMERGENCY STOP IS ON. Nothing new is being made or published.':'All systems running.';
+ document.getElementById('prods').innerHTML='<ul>'+j.products.map(function(p){return '<li>'+t(p.number+'. '+p.title)+' - '+t(p.status.replace(/_/g,' '))+(p.price_cents?' - '+money(p.price_cents)+(p.price_confirmed?'':' (price not confirmed)'):' - no price yet')+'</li>';}).join('')+'</ul><p class="fine">No pattern has been sewn yet. Pictures are digital illustrations.</p>';
+ document.getElementById('jobs').innerHTML=(j.errors.length?'<strong>Problems:</strong> '+j.errors.map(function(e){return t(e.agent+': '+e.message);}).join('; ')+'<br>':'No problems recorded.<br>')+j.jobs.map(function(x){return t(x.agent+' '+x.status);}).join(' &middot; ');
+ if(j.role==='admin'){document.getElementById('admin').hidden=false;document.getElementById('killbtn').textContent=kill?'Turn emergency stop OFF':'Turn emergency stop ON';}
+}
+function load(){return api().then(function(x){if(!x.ok){document.getElementById('err').textContent=x.j.error||'Something went wrong.';return;}render(x.j);});}
+document.getElementById('login').addEventListener('submit',function(e){e.preventDefault();pass=document.getElementById('pp').value;load();});
+document.getElementById('ideaform').addEventListener('submit',function(e){e.preventDefault();api({method:'POST',body:JSON.stringify({action:'idea',body:document.getElementById('idea').value})}).then(function(x){document.getElementById('ideamsg').textContent=x.ok?'Thank you, saved.':(x.j.error||'Could not save.');if(x.ok)document.getElementById('idea').value='';});});
+document.getElementById('killbtn').addEventListener('click',function(){if(!confirm(kill?'Turn the emergency stop OFF?':'Turn the emergency stop ON?'))return;api({method:'POST',body:JSON.stringify({action:'kill',enabled:!kill})}).then(function(){load();});});
+})();
+</script>
+<footer class="site-footer"><div class="wrap">
+<div class="cols">
+<div><div class="logo">Peaceful Creation Patterns</div><p>Printable sewing and quilting patterns for the home and the church family.</p></div>
+<div><h3>Explore</h3><ul><li><a href="patterns.html">Patterns</a></li><li><a href="tutorials.html">Tutorials</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h3>Good to know</h3><ul><li><a href="legal.html#terms">Pattern terms of use</a></li><li><a href="legal.html#affiliate">Affiliate disclosure</a></li><li><a href="legal.html#privacy">Privacy</a></li></ul></div>
+</div>
+<p class="fine">&copy; 2026 Peaceful Creation Patterns. Patterns are for personal and ministry use and may not be resold or shared. Some links on this site are affiliate links; see the <a href="legal.html#affiliate">disclosure</a>. Images on this site are AI generated.</p>
+</div></footer>
+<script src="main.js" defer></script>
+<script src="ai-engage/pc-engage-kb.js" defer></script>
+<script src="ai-engage/pc-engage.js" defer></script>
+</body>
+</html>
