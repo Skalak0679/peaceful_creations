@@ -1,6 +1,9 @@
 [build]
   command = "node scripts/build.mjs"
   publish = "dist"
+  # Save build credits: skip the deploy when only back-office code changed (agents, tests, CI, database, package.json).
+  # Exit 0 = skip, non-zero = build. Anything touching the site, functions or this file still builds.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)agents' ':(exclude)tests' ':(exclude).github' ':(exclude)supabase' ':(exclude)package.json'"
 
 [[headers]]
   for = "/*"
