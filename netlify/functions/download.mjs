@@ -8,7 +8,7 @@
 //   STRIPE_SECRET_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { supabaseHeaders } from './lib/supabase.mjs';
+import { supabaseHeaders, supabaseOrigin } from './lib/supabase.mjs';
 
 const catalog = JSON.parse(readFileSync(new URL('./catalog.json', import.meta.url), 'utf8')).patterns;
 const BUCKET = 'patterns';
@@ -34,7 +34,7 @@ async function stripeSession(id, env, f) {
 }
 
 const sb = (env, f) => (path, init = {}) =>
-  f(`${env.SUPABASE_URL}${path}`, {
+  f(`${supabaseOrigin(env.SUPABASE_URL)}${path}`, {
     ...init,
     headers: supabaseHeaders(env.SUPABASE_SERVICE_ROLE_KEY, init.headers || {}),
   });
@@ -109,7 +109,7 @@ export async function handle(req, env = process.env, f = fetch) {
     return json(502, body);
   }
   const { signedURL } = await sign.json();
-  const dl = `${env.SUPABASE_URL}/storage/v1${signedURL}${signedURL.includes('?') ? '&' : '?'}download=${encodeURIComponent(pick.file)}`;
+  const dl = `${supabaseOrigin(env.SUPABASE_URL)}/storage/v1${signedURL}${signedURL.includes('?') ? '&' : '?'}download=${encodeURIComponent(pick.file)}`;
   return new Response(null, { status: 302, headers: { location: dl, 'cache-control': 'no-store' } });
 }
 

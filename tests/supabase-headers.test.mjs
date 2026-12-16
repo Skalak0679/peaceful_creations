@@ -1,6 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { supabaseHeaders } from '../netlify/functions/lib/supabase.mjs';
+import { supabaseHeaders, supabaseOrigin } from '../netlify/functions/lib/supabase.mjs';
+
+test('supabaseOrigin strips /rest/v1, trailing slashes, spaces and keeps the bare origin', () => {
+  const want = 'https://abc123.supabase.co';
+  for (const v of [want, `${want}/`, `${want}/rest/v1`, `${want}/rest/v1/`, `  ${want}  `, 'HTTPS://ABC123.supabase.co'])
+    assert.equal(supabaseOrigin(v).toLowerCase(), want);
+});
 
 test('legacy JWT service key goes in apikey and Authorization', () => {
   const k = 'aaa.bbb.ccc';

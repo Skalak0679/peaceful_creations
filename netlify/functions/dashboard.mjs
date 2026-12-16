@@ -3,7 +3,7 @@
 //   ADMIN_PASSPHRASE      everything above + kill switch     (administrators)
 // Both are compared in constant time. Responses are never cached.
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { supabaseHeaders } from './lib/supabase.mjs';
+import { supabaseHeaders, supabaseOrigin } from './lib/supabase.mjs';
 export const config = { path: '/api/dashboard' };
 
 const h = s => createHash('sha256').update(String(s ?? '')).digest();
@@ -20,7 +20,7 @@ export async function handle(req, env = process.env, f = fetch) {
   if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY || (!env.DASHBOARD_PASSPHRASE && !env.ADMIN_PASSPHRASE)) return json(503, { error: 'The dashboard is not switched on yet.' });
   const role = roleFor(req.headers.get('x-passphrase'), env);
   if (!role) { await new Promise(r => setTimeout(r, 400)); return json(401, { error: 'That passphrase did not work.' }); }
-  const db = (path, init = {}) => f(`${env.SUPABASE_URL}${path}`, { ...init, headers: supabaseHeaders(env.SUPABASE_SERVICE_ROLE_KEY, init.headers || {}) });
+  const db = (path, init = {}) => f(`${supabaseOrigin(env.SUPABASE_URL)}${path}`, { ...init, headers: supabaseHeaders(env.SUPABASE_SERVICE_ROLE_KEY, init.headers || {}) });
 
   if (req.method === 'POST') {
     let b; try { b = await req.json(); } catch { return json(400, { error: 'Bad request.' }); }
