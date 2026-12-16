@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { build } from '../agents/factory/build.mjs';
-import { verify, publishable } from '../agents/factory/verify.mjs';
+import { verify, publishable, sewGoose, sewTriangles } from '../agents/factory/verify.mjs';
 
 const read = f => JSON.parse(fs.readFileSync(new URL(`../agents/factory/${f}`, import.meta.url), 'utf8'));
 const good = () => { const spec = read('patterns/_template.json'); return { spec, claim: build(spec) }; };
@@ -18,6 +18,15 @@ test('the template pattern passes, with the textbook cut sizes', () => {
   assert.equal(cut('indigo', 3.5, 3.5), 40); // star points, two per goose
   assert.equal(cut('cream', 3.5, 3.5), 20);  // star block corners
   assert.equal(cut('gold', 5, 5), 8);        // triangle squares: 16 units from 8 pairs
+});
+
+test('virtual sewing: textbook cuts come out right, wrong cuts are seen to fail', () => {
+  for (const h of [1.5, 2, 3, 4.5]) assert.deepEqual(sewGoose(2 * h + 0.5, h + 0.5, h + 0.5), []);
+  assert.match(sewGoose(6.25, 3.5, 3.5).join(), /point lands/);
+  assert.match(sewGoose(6.75, 3.5, 3.5).join(), /point lands/);
+  assert.match(sewGoose(6.5, 3.5, 3.25).join(), /does not cover|point lands/);
+  for (const s of [1.5, 3, 4, 6]) assert.deepEqual(sewTriangles(s + 1, s), []);
+  assert.match(sewTriangles(3.75, 3).join(), /too small to trim/);
 });
 
 test('the checker does not borrow the builder code', () => {

@@ -7,6 +7,38 @@ const onRuler = n => eq(n * 8, Math.round(n * 8));
 const MIN_FINISHED = 1.5; // smaller pieces are too fiddly for our customers
 const BEGINNER_TYPES = ['patch', 'hst'];
 
+// ---- Virtual sewing: stitch, fold and trim the fabric as shapes, then look at what is left showing. ----
+// Coordinates are inches, y downwards. A 1/4in seam on every outer edge hides the rim of each unit.
+const near = (p, q) => Math.abs(p[0] - q[0]) < 1e-6 && Math.abs(p[1] - q[1]) < 1e-6;
+const shows = (got, want) => want.length === got.length && want.every(w => got.some(g => near(g, w)));
+
+// Flying geese, stitch-and-flip: rectangle W x H, a corner square of side S on each end, stitched corner to corner.
+export function sewGoose(W, H, S) {
+  const errors = [];
+  if (!eq(S, H)) errors.push('corner square does not cover the height of the goose');
+  // Stitch lines x + y = S (left) and x - y = W - S (right). Folding each square back over its line covers the corner.
+  const x = W / 2, y = S - W / 2; // where the two seams cross: the tip of the goose
+  if (!eq(y, 0.25)) errors.push(`the point lands ${y}in from the edge instead of 0.25in, so it is cut off or floating`);
+  const foot = S - (H - 0.25); // where the left seam reaches the bottom seam line
+  const visible = [[foot - 0.25, H - 0.5], [x - 0.25, y - 0.25], [W - foot - 0.25, H - 0.5]];
+  const w = W - 0.5, h = H - 0.5;
+  if (!shows(visible, [[0, h], [w / 2, 0], [w, h]])) errors.push('the sewn goose does not match the drawing');
+  return errors;
+}
+
+// Triangle squares, two at a time: two squares of side c, stitched 1/4in each side of the diagonal, cut and pressed.
+export function sewTriangles(c, finished) {
+  const errors = [], d = 0.25 * Math.SQRT2;
+  // One half is the triangle beyond the seam; unfolding mirrors it across x - y = d.
+  const half = [[d, 0], [c, 0], [c, c - d]], mirror = ([x, y]) => [y + d, x - d];
+  const unit = [...half, mirror(half[1])];
+  const side = Math.max(...unit.map(p => p[0])) - Math.min(...unit.map(p => p[0]));
+  const tall = Math.max(...unit.map(p => p[1])) - Math.min(...unit.map(p => p[1]));
+  if (!eq(side, tall)) errors.push('the triangle unit does not come out square');
+  if (side < finished + 0.5) errors.push(`the triangle unit comes out ${side.toFixed(3)}in, too small to trim to ${finished + 0.5}in`);
+  return errors;
+}
+
 export function verify(spec, claim) {
   const errors = [], fail = m => errors.push(m);
   const needs = []; // every piece the sewing actually consumes: {fabric, w, h}
@@ -48,8 +80,7 @@ export function verify(spec, claim) {
       if (u.type === 'geese') {
         const h = Math.min(fw, fh), w = Math.max(fw, fh);
         needs.push({ fabric: u.a, w: w + 0.5, h: h + 0.5 }, { fabric: u.b, w: h + 0.5, h: h + 0.5 }, { fabric: u.b, w: h + 0.5, h: h + 0.5 });
-        // Stitch-and-flip only lands the point 1/4in from the edge when the rectangle is twice the square less 1/4in twice.
-        if (!eq(w + 0.5, 2 * (h + 0.5) - 0.5)) fail('flying geese proportions would cut off the point');
+        sewGoose(w + 0.5, h + 0.5, h + 0.5).forEach(fail);
       }
       if (u.type === 'hst') { const k = `${[u.a, u.b].sort().join('+')}|${fw}`; hstNeeds[k] = (hstNeeds[k] ?? 0) + 1; }
     }
@@ -66,8 +97,7 @@ export function verify(spec, claim) {
   for (const n of needs) take(key(n.fabric, n.w, n.h), 1, 'a unit');
   for (const [k, count] of Object.entries(hstNeeds)) {
     const [pair, size] = k.split('|'), c = +size + 1;
-    // Two squares of side c, sewn both sides of the diagonal, give two units of side c - 3/8. That must allow trimming.
-    if (c - 0.375 < +size + 0.5) fail('triangle squares come out too small to trim');
+    sewTriangles(c, +size).forEach(fail);
     for (const fabric of pair.split('+')) take(key(fabric, c, c), Math.ceil(count / 2), 'triangle squares');
   }
   for (const [k, left] of Object.entries(stock)) if (left > 1) fail(`customer would cut ${left} spare pieces (${k})`);
