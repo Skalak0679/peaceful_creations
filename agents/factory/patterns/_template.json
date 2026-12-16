@@ -1,0 +1,49 @@
+{
+  "name": "Sample Star Sampler",
+  "level": "Confident beginner",
+  "scripture": "",
+  "inspiration": "Traditional Sawtooth Star and Friendship Star blocks",
+  "blockSize": 12,
+  "fabrics": {
+    "cream": { "label": "Background cream", "color": "#efe8da" },
+    "indigo": { "label": "Indigo", "color": "#2b3470" },
+    "gold": { "label": "Gold", "color": "#c4a14f" }
+  },
+  "blocks": {
+    "sawtooth": {
+      "cols": 4, "rows": 4,
+      "units": [
+        { "type": "patch", "x": 0, "y": 0, "w": 1, "h": 1, "a": "cream" },
+        { "type": "patch", "x": 3, "y": 0, "w": 1, "h": 1, "a": "cream" },
+        { "type": "patch", "x": 0, "y": 3, "w": 1, "h": 1, "a": "cream" },
+        { "type": "patch", "x": 3, "y": 3, "w": 1, "h": 1, "a": "cream" },
+        { "type": "geese", "x": 1, "y": 0, "w": 2, "h": 1, "a": "cream", "b": "indigo", "point": "down" },
+        { "type": "geese", "x": 1, "y": 3, "w": 2, "h": 1, "a": "cream", "b": "indigo", "point": "up" },
+        { "type": "geese", "x": 0, "y": 1, "w": 1, "h": 2, "a": "cream", "b": "indigo", "point": "right" },
+        { "type": "geese", "x": 3, "y": 1, "w": 1, "h": 2, "a": "cream", "b": "indigo", "point": "left" },
+        { "type": "patch", "x": 1, "y": 1, "w": 2, "h": 2, "a": "gold" }
+      ]
+    },
+    "friendship": {
+      "cols": 3, "rows": 3,
+      "units": [
+        { "type": "patch", "x": 0, "y": 0, "w": 1, "h": 1, "a": "cream" },
+        { "type": "hst", "x": 1, "y": 0, "w": 1, "h": 1, "a": "gold", "b": "cream", "corner": "bl" },
+        { "type": "patch", "x": 2, "y": 0, "w": 1, "h": 1, "a": "cream" },
+        { "type": "hst", "x": 0, "y": 1, "w": 1, "h": 1, "a": "gold", "b": "cream", "corner": "br" },
+        { "type": "patch", "x": 1, "y": 1, "w": 1, "h": 1, "a": "gold" },
+        { "type": "hst", "x": 2, "y": 1, "w": 1, "h": 1, "a": "gold", "b": "cream", "corner": "tl" },
+        { "type": "patch", "x": 0, "y": 2, "w": 1, "h": 1, "a": "cream" },
+        { "type": "hst", "x": 1, "y": 2, "w": 1, "h": 1, "a": "gold", "b": "cream", "corner": "tr" },
+        { "type": "patch", "x": 2, "y": 2, "w": 1, "h": 1, "a": "cream" }
+      ]
+    }
+  },
+  "layout": [
+    ["sawtooth", "friendship", "sawtooth"],
+    ["friendship", "sawtooth", "friendship"],
+    ["sawtooth", "friendship", "sawtooth"]
+  ],
+  "borders": [{ "fabric": "indigo", "width": 3 }],
+  "binding": "gold"
+}
