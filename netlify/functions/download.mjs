@@ -93,8 +93,20 @@ export async function handle(req, env = process.env, f = fetch) {
   });
   if (!sign.ok) {
     // Reason goes to Netlify's function log only, never to the buyer. Contains no secrets.
-    console.error('download: signing failed', sign.status, (await sign.text()).slice(0, 200));
-    return json(502, { error: 'The file is not available right now. Please contact us.' });
+    const why = (await sign.text()).slice(0, 200);
+    console.error('download: signing failed', sign.status, why);
+    const body = { error: 'The file is not available right now. Please contact us.' };
+    if (id.startsWith('cs_test_')) {
+      // Sandbox orders only: show a secret-free diagnosis so setup problems can be fixed without digging in logs.
+      const key = String(env.SUPABASE_SERVICE_ROLE_KEY || '');
+      body.detail = {
+        supabaseStatus: sign.status, supabaseSaid: why,
+        urlLooksRight: /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(String(env.SUPABASE_URL || '')),
+        keyKind: key.startsWith('sb_secret_') ? 'sb_secret' : key.split('.').length === 3 ? 'jwt' : key.startsWith('sb_publishable_') ? 'PUBLISHABLE (wrong)' : 'unknown',
+        file: pick.file,
+      };
+    }
+    return json(502, body);
   }
   const { signedURL } = await sign.json();
   const dl = `${env.SUPABASE_URL}/storage/v1${signedURL}${signedURL.includes('?') ? '&' : '?'}download=${encodeURIComponent(pick.file)}`;
