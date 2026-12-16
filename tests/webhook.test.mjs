@@ -44,3 +44,14 @@ test('database failure returns 500 so Stripe retries', async () => {
   const { f } = fake([{ id: 'u' }], false); const b = evt();
   assert.equal((await handle(req(b, sign(b)), env, f, NOW)).status, 500);
 });
+
+test('product lookup failure returns 500 (never a silent 200 that loses the order)', async () => {
+  const f = async (u) => String(u).startsWith('https://api.stripe.com') ? Response.json({ data: [{ description: 'Anchor of Hope quilt pattern' }] }) : new Response('', { status: 404 });
+  const b = evt();
+  assert.equal((await handle(req(b, sign(b)), env, f, NOW)).status, 500);
+});
+test('unknown product whose log write also fails returns 500', async () => {
+  const f = async (u) => { u = String(u); if (u.startsWith('https://api.stripe.com')) return Response.json({ data: [{ description: 'Anchor of Hope quilt pattern' }] }); if (u.includes('/products')) return Response.json([]); return new Response('', { status: 500 }); };
+  const b = evt();
+  assert.equal((await handle(req(b, sign(b)), env, f, NOW)).status, 500);
+});

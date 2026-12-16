@@ -40,11 +40,13 @@ export async function handle(req, env = process.env, f = fetch, now = Date.now()
   let productId = null;
   if (pat) {
     const r = await db(`/rest/v1/products?slug=eq.${pat.slug}&select=id`);
-    if (r.ok) productId = (await r.json())[0]?.id ?? null;
+    if (!r.ok) return new Response('db error', { status: 500 }); // cannot tell if the product exists: let Stripe retry
+    productId = (await r.json())[0]?.id ?? null;
   }
   if (!productId) { // never lose a paid order silently
-    await db('/rest/v1/agent_logs', { method: 'POST', body: JSON.stringify({ agent: 'order-service', level: 'error', message: 'Paid order with no matching product', data: { session: s.id, name } }) });
-    return new Response('logged', { status: 200 });
+    const log = await db('/rest/v1/agent_logs', { method: 'POST', body: JSON.stringify({ agent: 'order-service', level: 'error', message: 'Paid order with no matching product', data: { session: s.id, name } }) });
+    // If even the log write failed, answer 500 so Stripe keeps retrying instead of treating the order as handled.
+    return new Response('logged', { status: log.ok ? 200 : 500 });
   }
   const tax = s.total_details?.amount_tax ?? 0;
   const res = await db('/rest/v1/orders', {
