@@ -6,3 +6,6 @@ Thumbs.db
 node_modules/
 dist/
 backups/
+
+# Proofstack Site Editor local test data
+.editor-local/

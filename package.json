@@ -4,9 +4,16 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/",
-    "build": "node scripts/build.mjs",
+    "build": "node build.mjs",
     "tick": "node agents/orchestrator.mjs",
-    "backup": "node agents/backup.mjs"
+    "backup": "node agents/backup.mjs",
+    "check": "node build.mjs --check",
+    "editor": "node editor-dev.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
 }

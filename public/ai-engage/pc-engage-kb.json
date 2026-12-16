@@ -1,8 +1,8 @@
 {
  "meta": {
   "business": "Peaceful Creation Patterns",
-  "version": "1.1.0",
-  "lastUpdated": "2026-12-15",
+  "version": "1.2.0",
+  "lastUpdated": "2026-12-16",
   "source": "Everything here comes from the site's own pages and the ten pattern PDFs and listing drafts. Keep every fact true to the website.",
   "howToEdit": "Change the words in 'answer', add ways people ask in 'questions', and add search words in 'keywords'."
  },
@@ -36,7 +36,9 @@
     "tell me about this shop",
     "what do you sell",
     "what is this website",
-    "who makes these patterns"
+    "who makes these patterns",
+    "where are you located",
+    "are you a local shop"
    ],
    "keywords": [
     "about",
@@ -45,9 +47,12 @@
     "peaceful",
     "patterns",
     "quilt",
-    "pdf"
+    "pdf",
+    "missouri",
+    "mid-missouri",
+    "local"
    ],
-   "answer": "Peaceful Creation Patterns shares printable sewing and quilting patterns with exact measurements, calm instructions and a full cutting chart. They are made for the home and the church family, and every pattern is written to be set down and picked back up.",
+   "answer": "Peaceful Creation Patterns is a Mid-Missouri shop for printable quilt patterns with exact measurements, calm instructions and a full cutting chart. They are made for the home and the church family, and every pattern is written to be set down and picked back up.",
    "links": [
     {
      "label": "See the patterns",
@@ -678,7 +683,10 @@
     "sewing circle",
     "ministry projects",
     "can we make quilts for our church",
-    "prayer quilt patterns"
+    "prayer quilt patterns",
+    "mid-missouri quilt guild",
+    "quilt patterns for a guild",
+    "missouri sewing circle patterns"
    ],
    "keywords": [
     "church",
@@ -687,10 +695,20 @@
     "circle",
     "prayer",
     "comfort",
-    "donate"
+    "donate",
+    "guild",
+    "missouri",
+    "mid-missouri",
+    "columbia",
+    "jefferson",
+    "city"
    ],
-   "answer": "Yes. The patterns are for personal use and for church or ministry projects. Covenant Rainbow is described as a first quilt for a child, a family or a church group. A collection for church and ministry projects, and one for prayer and comfort quilts, are also being prepared.",
+   "answer": "Yes. The patterns are for personal use and for church or ministry projects. Several are built from separate blocks, so a guild or sewing circle can divide the sewing and join the blocks at the end. Covenant Rainbow is described as a first quilt for a child, a family or a church group. A collection for church and ministry projects, and one for prayer and comfort quilts, are also being prepared.",
    "links": [
+    {
+     "label": "Mid-Missouri sewing circles and churches",
+     "href": "mid-missouri-quilting.html"
+    },
     {
      "label": "Pattern terms",
      "href": "legal.html#terms"
@@ -699,6 +717,54 @@
    "followups": [
     "resell",
     "patterns-list"
+   ]
+  },
+  {
+   "id": "location",
+   "title": "Where are you based? Do you sell outside Missouri?",
+   "questions": [
+    "where are you located",
+    "where are you based",
+    "are you in missouri",
+    "are you a mid-missouri shop",
+    "do you sell outside missouri",
+    "can i buy if i live in another state",
+    "do you ship",
+    "is this a local shop",
+    "quilt patterns near me",
+    "missouri quilt patterns"
+   ],
+   "keywords": [
+    "where",
+    "located",
+    "based",
+    "missouri",
+    "mid-missouri",
+    "local",
+    "near",
+    "state",
+    "outside",
+    "national",
+    "columbia",
+    "jefferson",
+    "city",
+    "ship"
+   ],
+   "answer": "Peaceful Creation Patterns is a Mid-Missouri pattern shop. Because every pattern is a digital PDF, nothing is shipped, so quilters in any state can use them. Sewing circles, guilds and church groups in Mid-Missouri are very welcome. The patterns are still opening soon, so there is nothing to buy yet.",
+   "links": [
+    {
+     "label": "Mid-Missouri sewing circles and churches",
+     "href": "mid-missouri-quilting.html"
+    },
+    {
+     "label": "Join the list",
+     "href": "index.html#notify"
+    }
+   ],
+   "followups": [
+    "church",
+    "download",
+    "availability"
    ]
   },
   {

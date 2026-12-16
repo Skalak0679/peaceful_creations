@@ -292,3 +292,10 @@ form>div{margin-bottom:1.1rem}
   .hold .seam-thread{stroke-dashoffset:0}
   .thread path{stroke-dashoffset:0}
 }
+
+/* FAQ (edited in the site editor) */
+.faq{max-width:780px}
+.faq details{border-top:1px solid rgba(23,25,58,.18);padding:.95rem 0}
+.faq details:last-child{border-bottom:1px solid rgba(23,25,58,.18)}
+.faq summary{cursor:pointer;font-weight:600;color:var(--text);font-size:1.05rem}
+.faq p{margin:.65rem 0 0;color:var(--text-2)}

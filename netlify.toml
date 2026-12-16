@@ -1,8 +1,8 @@
 [build]
-  command = "node scripts/build.mjs"
-  publish = "dist"
+  publish = "public"
+  command = "node build.mjs"
   # Save build credits: skip the deploy when only back-office code changed (agents, tests, CI, database, package.json).
-  # Exit 0 = skip, non-zero = build. Anything touching the site, functions or this file still builds.
+  # Exit 0 = skip, non-zero = build. Anything touching the site, content, functions or this file still builds.
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)agents' ':(exclude)tests' ':(exclude).github' ':(exclude)supabase' ':(exclude)package.json'"
 
 [[headers]]
@@ -22,6 +22,12 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
 
 [functions]
   directory = "netlify/functions"

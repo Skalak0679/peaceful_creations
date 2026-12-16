@@ -1,0 +1,6 @@
+{
+  "items": [
+    { "id": "about", "label": "About page photo", "where": "About page, beside the story", "src": "assets/collection-prayer.jpg", "width": 800, "height": 1000, "alt": "A patchwork quilt draped over a wooden chair beside a sunlit window", "position": "" },
+    { "id": "contact", "label": "Contact page photo", "where": "Contact page, beside the form", "src": "assets/collection-linens.jpg", "width": 800, "height": 1000, "alt": "A linen table runner with a stitched border and a single candle", "position": "" }
+  ]
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Proofstack Site Editor</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+
+<!-- Sign in -->
+<main id="login" class="login" hidden>
+  <form class="login-card" id="login-form" novalidate>
+    <div class="brand brand-lg">
+      <img src="logo.svg" width="56" height="48" alt="">
+      <div><span class="wm">PROOFSTACK</span><span class="wm-sub">Site Editor</span></div>
+    </div>
+    <h1>Sign in to edit your website</h1>
+    <label for="pw">Password</label>
+    <input id="pw" name="password" type="password" autocomplete="current-password" required>
+    <p class="err" id="login-err" role="alert" hidden></p>
+    <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+    <p class="fine">Forgot it? Call or text Proofstack at (573) 418-0527.</p>
+  </form>
+  <p class="login-foot">Proofstack Web Design · Jefferson City, Missouri</p>
+</main>
+
+<!-- Editor -->
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <div class="brand">
+      <img src="logo.svg" width="40" height="34" alt="">
+      <div><span class="wm">PROOFSTACK</span><span class="wm-sub">Site Editor</span></div>
+    </div>
+    <div class="site-card">
+      <span class="site-label">Editing</span>
+      <strong id="site-name">Your website</strong>
+      <a id="site-link" href="/" target="_blank" rel="noopener">View live site ↗</a>
+    </div>
+    <nav class="nav" id="nav" aria-label="Editor sections">
+      <a href="#overview" data-view="overview"><span class="ico">◎</span>Overview</a>
+      <a href="#dates" data-view="dates"><span class="ico">▦</span>Dates</a>
+      <a href="#prices" data-view="prices"><span class="ico">$</span>Prices</a>
+      <a href="#faq" data-view="faq"><span class="ico">?</span>FAQ</a>
+      <a href="#photos" data-view="photos"><span class="ico">◩</span>Site photos</a>
+      <a href="#gallery" data-view="gallery"><span class="ico">▣</span>Gallery</a>
+      <a href="#spot" data-view="spot"><span class="ico">⌖</span>Spot the Player</a>
+      <a href="#notice" data-view="notice"><span class="ico">!</span>Notice</a>
+      <a href="#history" data-view="history"><span class="ico">↺</span>History</a>
+    </nav>
+    <div class="help">
+      <strong>Need a bigger change?</strong>
+      <p>New sections, layout and anything not here: Christian at Proofstack.</p>
+      <a href="tel:+15734180527">(573) 418-0527</a>
+      <a href="mailto:christian@proofstackai.com">christian@proofstackai.com</a>
+    </div>
+    <button class="linkish signout" id="signout" type="button">Sign out</button>
+  </aside>
+
+  <div class="main">
+    <header class="bar">
+      <div class="status" id="status" aria-live="polite"><span class="dot"></span><span class="txt">Up to date</span></div>
+      <div class="bar-actions">
+        <button class="btn btn-quiet" id="discard" type="button" hidden>Discard changes</button>
+        <button class="btn btn-ghost" id="preview-btn" type="button">Preview</button>
+        <button class="btn btn-primary" id="publish-btn" type="button" disabled>Publish changes</button>
+      </div>
+    </header>
+    <div class="notice-banner" id="banner" hidden></div>
+    <section class="view" id="view" tabindex="-1"></section>
+    <footer class="powered">Proofstack Site Editor · Built and supported by Proofstack Web Design</footer>
+  </div>
+</div>
+
+<!-- Preview -->
+<dialog class="preview" id="preview">
+  <div class="preview-bar">
+    <strong>Preview</strong>
+    <select id="preview-page" aria-label="Page to preview">
+      <option value="index.html">Home page</option>
+      <option value="gallery.html">Gallery</option>
+      <option value="private-events.html">Private events</option>
+      <option value="open-play.html">Open play</option>
+      <option value="social-club.html">Social club</option>
+      <option value="clinics.html">Clinics</option>
+    </select>
+    <span class="preview-note">This is how the page will look after you publish. Nothing is live yet.</span>
+    <button class="btn btn-quiet" type="button" id="preview-close">Close</button>
+  </div>
+  <iframe id="preview-frame" title="Page preview"></iframe>
+</dialog>
+
+<!-- Confirm publish -->
+<dialog class="confirm" id="confirm">
+  <h2>Publish these changes?</h2>
+  <ul id="confirm-list"></ul>
+  <p class="fine" id="confirm-meter"></p>
+  <div class="err" id="confirm-err" hidden></div>
+  <div class="confirm-actions">
+    <button class="btn btn-quiet" type="button" id="confirm-cancel">Not yet</button>
+    <button class="btn btn-primary" type="button" id="confirm-go">Publish</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="editor.js"></script>
+</body>
+</html>
