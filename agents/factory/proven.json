@@ -1,6 +1,0 @@
-{
-  "_note": "Set sewn to true only after a person has sewn this unit from our cut sizes and measured it. Never set it from a computer check.",
-  "patch": { "sewn": false, "by": "", "date": "", "measured": "" },
-  "hst": { "sewn": false, "by": "", "date": "", "measured": "" },
-  "geese": { "sewn": false, "by": "", "date": "", "measured": "" }
-}

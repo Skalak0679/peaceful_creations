@@ -132,9 +132,17 @@ export function verify(spec, claim) {
   return { pass: errors.length === 0, errors };
 }
 
-// Publishing gate: automatic publishing needs a passing check AND every unit type already sewn by a person.
-export function publishable(spec, result, proven) {
-  const types = [...new Set(Object.values(spec.blocks).flatMap(b => b.units.map(u => u.type)))];
-  const unproven = types.filter(t => !proven[t]?.sewn);
-  return { ok: result.pass && unproven.length === 0, unproven };
+// Publishing gate. Owner decision 2026-12-16: computer proof is enough, no sewing test required.
+// What still blocks: a failed check, a unit type this checker cannot simulate, or a picture nobody has reviewed.
+export const NOT_SEWN = 'Checked by computer. This quilt has not been sewn.';
+const SIMULATED = ['patch', 'hst', 'geese'];
+
+export function publishable(spec, result, { pictureOk = false } = {}) {
+  const types = Object.values(spec.blocks).flatMap(b => b.units.map(u => u.type));
+  const reasons = [];
+  if (!result.pass) reasons.push('the check failed');
+  if (types.some(t => !SIMULATED.includes(t))) reasons.push('it uses a piece the checker cannot simulate');
+  if (!pictureOk) reasons.push('the picture has not been reviewed');
+  // The label goes on the listing and in the PDF. There is no option to leave it off.
+  return { ok: reasons.length === 0, reasons, label: NOT_SEWN };
 }

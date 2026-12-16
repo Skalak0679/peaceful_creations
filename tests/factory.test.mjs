@@ -53,11 +53,13 @@ test('broken designs are caught before anything is written', () => {
   fails(...broken(s => { s.blockSize = 10; }), /ruler/);
 });
 
-test('automatic publishing stays blocked until a person has sewn every unit type', () => {
+test('publishing needs a passing check and a reviewed picture, and always carries the not-sewn label', () => {
   const { spec, claim } = good(), result = verify(spec, claim);
-  const none = { patch: { sewn: false } };
-  assert.equal(publishable(spec, result, none).ok, false);
-  const all = { patch: { sewn: true }, hst: { sewn: true }, geese: { sewn: true } };
-  assert.equal(publishable(spec, result, all).ok, true);
-  assert.equal(publishable(spec, { pass: false }, all).ok, false);
+  const ok = publishable(spec, result, { pictureOk: true });
+  assert.equal(ok.ok, true);
+  assert.match(ok.label, /has not been sewn/);
+  assert.equal(publishable(spec, result).ok, false);
+  assert.equal(publishable(spec, { pass: false }, { pictureOk: true }).ok, false);
+  spec.blocks.sawtooth.units[0].type = 'curve';
+  assert.equal(publishable(spec, result, { pictureOk: true }).ok, false);
 });
