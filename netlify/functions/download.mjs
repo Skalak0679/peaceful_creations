@@ -8,6 +8,7 @@
 //   STRIPE_SECRET_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { supabaseHeaders } from './lib/supabase.mjs';
 
 const catalog = JSON.parse(readFileSync(new URL('./catalog.json', import.meta.url), 'utf8')).patterns;
 const BUCKET = 'patterns';
@@ -35,12 +36,7 @@ async function stripeSession(id, env, f) {
 const sb = (env, f) => (path, init = {}) =>
   f(`${env.SUPABASE_URL}${path}`, {
     ...init,
-    headers: {
-      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-      authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
-      'content-type': 'application/json',
-      ...(init.headers || {}),
-    },
+    headers: supabaseHeaders(env.SUPABASE_SERVICE_ROLE_KEY, init.headers || {}),
   });
 
 // Count this download against the order. Returns false if the order is out of downloads or expired.
@@ -95,7 +91,11 @@ export async function handle(req, env = process.env, f = fetch) {
   const sign = await db(`/storage/v1/object/sign/${BUCKET}/${encodeURIComponent(pick.file)}`, {
     method: 'POST', body: JSON.stringify({ expiresIn: 60 }),
   });
-  if (!sign.ok) return json(502, { error: 'The file is not available right now. Please contact us.' });
+  if (!sign.ok) {
+    // Reason goes to Netlify's function log only, never to the buyer. Contains no secrets.
+    console.error('download: signing failed', sign.status, (await sign.text()).slice(0, 200));
+    return json(502, { error: 'The file is not available right now. Please contact us.' });
+  }
   const { signedURL } = await sign.json();
   const dl = `${env.SUPABASE_URL}/storage/v1${signedURL}${signedURL.includes('?') ? '&' : '?'}download=${encodeURIComponent(pick.file)}`;
   return new Response(null, { status: 302, headers: { location: dl, 'cache-control': 'no-store' } });

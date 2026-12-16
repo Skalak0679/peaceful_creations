@@ -3,6 +3,7 @@
 // Idempotent: orders has unique (provider, provider_order_id), so a replayed webhook cannot double-count.
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { supabaseHeaders } from './lib/supabase.mjs';
 
 const catalog = JSON.parse(readFileSync(new URL('./catalog.json', import.meta.url), 'utf8')).patterns;
 export const config = { path: '/api/stripe-webhook' };
@@ -26,7 +27,7 @@ export async function handle(req, env = process.env, f = fetch, now = Date.now()
   const s = evt.data.object;
   if (s.payment_status !== 'paid') return new Response('not paid', { status: 200 });
 
-  const db = (path, init = {}) => f(`${env.SUPABASE_URL}${path}`, { ...init, headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`, 'content-type': 'application/json', ...(init.headers || {}) } });
+  const db = (path, init = {}) => f(`${env.SUPABASE_URL}${path}`, { ...init, headers: supabaseHeaders(env.SUPABASE_SERVICE_ROLE_KEY, init.headers || {}) });
   // The session id is the provider order id. Product is resolved from the line item name through our catalog slug.
   // Webhook events do not carry line items, so ask Stripe for them (needs STRIPE_SECRET_KEY).
   let items = s.line_items?.data;

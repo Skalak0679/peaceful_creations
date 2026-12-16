@@ -1,6 +1,8 @@
 // Tiny Supabase REST client. Uses the service-role key, which only ever lives in secrets.
 export function makeDb(env = process.env, f = fetch) {
-  const h = { apikey: env.SUPABASE_SERVICE_ROLE_KEY, authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`, 'content-type': 'application/json' };
+  // New-style sb_secret_ keys are not JWTs and belong in `apikey` only; legacy JWT keys go in both headers.
+  const k = env.SUPABASE_SERVICE_ROLE_KEY;
+  const h = { apikey: k, 'content-type': 'application/json', ...(String(k || '').split('.').length === 3 ? { authorization: `Bearer ${k}` } : {}) };
   const call = async (path, init = {}) => {
     const r = await f(`${env.SUPABASE_URL}${path}`, { ...init, headers: { ...h, ...(init.headers || {}) } });
     if (!r.ok) throw new Error(`db ${init.method || 'GET'} ${path.split('?')[0]} -> ${r.status} ${(await r.text()).slice(0, 200)}`);
