@@ -30,16 +30,19 @@ const star = (x0, y0, a) => [[1, 0, 'bl'], [2, 0, 'br'], [0, 1, 'tr'], [0, 2, 'b
   .map(([x, y, corner]) => ({ x: x0 + x, y: y0 + y, a, corner }))
   .concat([[1, 1], [2, 1], [1, 2], [2, 2]].map(([x, y]) => ({ x: x0 + x, y: y0 + y, a })));
 
+// Wide view: one near cross to the left, two far off on a ridge with a low sun between them.
 const threeCrosses = (fabrics, name) => ({
-  name, level: 'Confident beginner', scripture: 'Luke 23:33', cols: 24, rows: 30, cell: 2, fabrics,
-  inspiration: 'Three crosses on a hill under a graded sky',
+  name, level: 'Confident beginner', scripture: 'Luke 23:33', cols: 30, rows: 24, cell: 2, fabrics,
+  inspiration: 'Three crosses, seen from below the hill, under a banded sky',
   paint: (x, y) => {
-    if (cross(x, y, 12, 8, 24, 11, 4) || cross(x, y, 5, 14, 24, 16, 3) || cross(x, y, 19, 14, 24, 16, 3)) return 'cross';
-    if (inPoly(x, y, [[0, 27], [6, 21], [18, 21], [24, 27], [24, 30], [0, 30]])) return y > 25 ? 'hillLow' : 'hill';
-    return rings(Math.abs(x - 12) + Math.abs(y - 13), 0, 5, ['glow', 'light', 'mid', 'deep', 'dark']);
+    if (cross(x, y, 8, 3, 21, 8, 5)) return 'cross';
+    if (inRect(x, y, 19, 9, 20, 16) || inRect(x, y, 18, 11, 21, 12) || inRect(x, y, 26, 11, 27, 16) || inRect(x, y, 25, 12, 28, 13)) return 'cross';
+    if (inPoly(x, y, [[0, 20], [2, 18], [12, 18], [16, 22], [30, 22], [30, 24], [0, 24]])) return 'hillLow';
+    if (inPoly(x, y, [[0, 19], [12, 19], [15, 16], [28, 16], [30, 18], [30, 24], [0, 24]])) return 'hill';
+    if (inPoly(x, y, [[18, 16], [18, 13], [21, 10], [25, 10], [28, 13], [28, 16]])) return 'sun';
+    return y < 4 ? 'dark' : y < 7 ? 'deep' : y < 10 ? 'mid' : y < 13 ? 'light' : 'glow';
   },
-  extra: star(1, 1, 'star'),
-  borders: [{ fabric: 'cross', width: 1.5 }, { fabric: 'dark', width: 4 }], binding: 'cross'
+  borders: [{ fabric: 'cross', width: 1.5 }, { fabric: 'dark', width: 3 }], binding: 'cross'
 });
 
 export const designs = [
@@ -49,19 +52,22 @@ export const designs = [
     paint: (x, y) => cross(x, y, 12, 3, 27, 11, 9) ? 'stone' : rings(Math.abs(x - 12) + Math.abs(y - 11) * 0.999, 0, 6, ['pearl', 'sky', 'sea', 'teal', 'deep']),
     extra: star(10, 9, 'deep'), borders: [{ fabric: 'stone', width: 1.5 }, { fabric: 'deep', width: 4 }], binding: 'stone' },
 
-  { file: 'calvary-evening', ...threeCrosses(fab({ glow: ['Candle', '#f4ead0'], light: ['Morning blue', '#9fc0dd'], mid: ['Blue', '#5683b5'], deep: ['Twilight', '#2e548a'], dark: ['Midnight', '#152a4e'], cross: ['Ebony', '#14110f'], hill: ['Moss', '#4c6a38'], hillLow: ['Pine', '#2c4327'], star: ['Snow', '#fbfaf5'] }), 'Calvary at Evening') },
-  { file: 'calvary-sunrise', ...threeCrosses(fab({ glow: ['Cream', '#fdf0c4'], light: ['Butter', '#f8cd62'], mid: ['Marigold', '#ee9433'], deep: ['Ember', '#c9502a'], dark: ['Garnet', '#7c2420'], cross: ['Walnut', '#3a2114'], hill: ['Cocoa', '#4a2c1c'], hillLow: ['Coffee', '#2c1a12'], star: ['Snow', '#fff8e6'] }), 'Calvary at Sunrise') },
+  { file: 'calvary-evening', ...threeCrosses(fab({ glow: ['Candle', '#f4ead0'], light: ['Morning blue', '#9fc0dd'], mid: ['Blue', '#5683b5'], deep: ['Twilight', '#2e548a'], dark: ['Midnight', '#152a4e'], cross: ['Ebony', '#14110f'], sun: ['Harvest moon', '#e2a93b'], hill: ['Moss', '#4c6a38'], hillLow: ['Pine', '#2c4327'], }), 'Calvary at Evening') },
+  { file: 'calvary-sunrise', ...threeCrosses(fab({ glow: ['Cream', '#fdf0c4'], light: ['Butter', '#f8cd62'], mid: ['Marigold', '#ee9433'], deep: ['Ember', '#c9502a'], dark: ['Garnet', '#7c2420'], cross: ['Walnut', '#3a2114'], sun: ['Rising sun', '#ee8a24'], hill: ['Cocoa', '#4a2c1c'], hillLow: ['Coffee', '#2c1a12'], }), 'Calvary at Sunrise') },
 
-  { file: 'the-word-cross', name: 'The Word Cross', level: 'Confident beginner', scripture: 'John 1:1', cols: 24, rows: 30, cell: 2,
-    inspiration: 'A framed cross cut from a fabric printed with words the quilter loves',
+  { file: 'the-word-cross', name: 'The Word Cross', level: 'Confident beginner', scripture: 'John 1:1', cols: 30, rows: 24, cell: 2,
+    inspiration: 'A cross beside three lines of scripture, cut from a word print the quilter loves',
     fabrics: fab({ cream: ['Cream', '#f1e7d0'], words: ['Your favorite word print', '#5a3018'], frame: ['Chocolate', '#2f170c'], gold: ['Old gold', '#b98a2e'] }),
     paint: (x, y) => {
-      if (cross(x, y, 12, 3, 27, 11, 9, 2)) return 'words';
-      if (cross(x, y, 12, 2, 28, 11, 10, 3)) return 'frame';
-      for (const [cx, cy] of [[4, 4], [20, 4], [4, 22], [20, 22]]) if (Math.abs(x - cx) + Math.abs(y - cy) < 2) return 'gold';
+      if (cross(x, y, 8, 3, 21, 9, 6, 2)) return 'words';
+      if (cross(x, y, 8, 2, 22, 9, 7, 3)) return 'frame';
+      for (const [top, right] of [[4, 28], [10, 25], [16, 27]]) {
+        if (inRect(x, y, 17, top, right, top + 3)) return 'words';
+        if (inRect(x, y, 17, top + 3, right, top + 4)) return 'gold';
+      }
       return 'cream';
     },
-    borders: [{ fabric: 'gold', width: 1 }, { fabric: 'frame', width: 3.5 }], binding: 'frame' },
+    borders: [{ fabric: 'gold', width: 1 }, { fabric: 'frame', width: 3 }], binding: 'frame' },
 
   { file: 'christmas-glory', name: 'Christmas Glory Cross', level: 'Intermediate', scripture: 'Luke 2:14', cols: 24, rows: 30, cell: 2,
     inspiration: 'A holiday cross in evergreen and berry red with four small stars',
@@ -95,27 +101,18 @@ export const designs = [
     },
     borders: [{ fabric: 'gold', width: 2.5 }], binding: 'gold' },
 
-  { file: 'dove-and-word', name: 'Dove and the Word', level: 'Intermediate', scripture: 'Psalm 119:105', cols: 30, rows: 36, cell: 2,
-    inspiration: 'A white dove with an olive sprig above an open book, in sunrise light',
-    fabrics: fab({ white: ['Snow', '#fdfcf8'], sun: ['Sunshine', '#f7d558'], orange: ['Tangerine', '#ec9436'], violet: ['Violet', '#76569f'], navy: ['Deep navy', '#1d3461'], page: ['Parchment', '#efe0bb'], leather: ['Leather brown', '#6b3f22'], leaf: ['Olive leaf', '#4f7d3a'], red: ['Ribbon red', '#b4202c'], shade: ['Dove grey', '#c9ced6'] }),
+  { file: 'descending-dove', name: 'Descending Dove', level: 'Intermediate', scripture: 'Matthew 3:16', cols: 24, rows: 30, cell: 2,
+    inspiration: 'A dove coming down in shafts of light over moving water',
+    fabrics: fab({ white: ['Snow', '#fdfcf8'], gold: ['Gold', '#d99b2b'], sky: ['Sky blue', '#5b93c7'], pale: ['Pale blue', '#a9cbe6'], water: ['River blue', '#2c6a8f'], deep: ['Deep river', '#163f63'] }),
     paint: (x, y) => {
-      // open book with a cross on the right-hand page
-      if (inRect(x, y, 14, 24, 16, 35)) return 'red';
-      if (cross(x, y, 20, 24, 30, 26, 2)) return 'leather';
-      if (inPoly(x, y, [[5, 23], [14, 23], [15, 24], [16, 23], [25, 23], [27, 31], [16, 31], [15, 32], [14, 31], [3, 31]])) return 'page';
-      if (inPoly(x, y, [[4, 22], [26, 22], [29, 33], [1, 33]])) return 'leather';
-      // dove, flying right
-      if (inPoly(x, y, [[18, 9], [20, 8], [22, 9], [22, 10], [24, 11], [21, 12], [19, 15], [12, 17], [9, 15], [4, 18], [6, 14], [4, 12], [10, 12], [13, 13], [16, 12]])) return (x >= 20 && x < 21 && y >= 9 && y < 10) ? 'navy' : 'white';
-      if (inPoly(x, y, [[16, 13], [12, 10], [6, 2], [11, 3], [14, 5], [18, 8], [19, 11]])) return 'white';
-      if (inPoly(x, y, [[13, 16], [15, 20], [18, 20], [19, 15]])) return 'shade';
-      if (inRect(x, y, 24, 11, 28, 12) || inPoly(x, y, [[25, 11], [27, 9], [28, 10], [26, 12]]) || inPoly(x, y, [[26, 12], [29, 13], [28, 14]])) return 'leaf';
-      if (y >= 33) return 'navy';
-      const d = Math.hypot(x - 15, y - 14);
-      if (d < 9) return 'sun';
-      if (d < 14) return 'orange';
-      return y > 26 ? 'navy' : 'violet';
+      const m = 12 - Math.abs(x - 12); // mirror, so both wings match
+      if (inPoly(x, y, [[9, 4], [15, 4], [13, 8], [14, 11], [14, 17], [13, 19], [13, 21], [12, 22], [11, 21], [11, 19], [10, 17], [10, 11], [11, 8]])) return 'white';
+      if (inPoly(m, y, [[11, 11], [6, 6], [2, 6], [2, 9], [4, 11], [3, 11], [5, 13], [4, 13], [7, 16], [11, 16]])) return 'white';
+      if (inPoly(x, y, [[11, 21], [13, 21], [12, 23]])) return 'gold';
+      if (y >= 24) return Math.floor((y + Math.abs((x % 4) - 2)) / 2) % 2 ? 'water' : 'deep';
+      return sector(x, y, 12, -5, 36) % 2 ? 'pale' : 'sky';
     },
-    borders: [{ fabric: 'violet', width: 2 }], binding: 'navy' },
+    borders: [{ fabric: 'gold', width: 1 }, { fabric: 'deep', width: 3.5 }], binding: 'gold' },
 
   { file: 'spirit-fire-cross', name: 'Spirit Fire Cross', level: 'Intermediate', scripture: 'Acts 2:3', cols: 24, rows: 30, cell: 2,
     inspiration: 'A red cross rising out of flames against a cream sky',
@@ -130,16 +127,23 @@ export const designs = [
     },
     borders: [{ fabric: 'red', width: 1 }, { fabric: 'orange', width: 3 }], binding: 'wine' },
 
-  { file: 'come-unto-me', name: 'Come Unto Me', level: 'Intermediate', scripture: 'Matthew 11:28', cols: 30, rows: 36, cell: 2,
-    inspiration: 'A figure with open arms on a hill, with beams of blue light behind',
-    fabrics: fab({ pale: ['Ice blue', '#cfeaf4'], aqua: ['Aqua', '#46b4cc'], blue: ['Sapphire', '#1f6fbf'], royal: ['Royal', '#174a94'], night: ['Night', '#0b1226'], navy: ['Navy', '#14244a'] }),
+  { file: 'good-shepherd', name: 'The Good Shepherd', level: 'Intermediate', scripture: 'John 10:11', cols: 30, rows: 24, cell: 2,
+    inspiration: 'A shepherd with a crook and one lamb, at the end of the day',
+    fabrics: fab({ rose: ['Evening rose', '#c96f6a'], peach: ['Peach', '#eaa574'], honey: ['Honey', '#f3cd85'], dusk: ['Dusk violet', '#6d5a8c'], robe: ['Indigo', '#232c5c'], staff: ['Walnut', '#4a2a16'], fleece: ['Fleece', '#fbf8ee'], face: ['Charcoal', '#2b2830'], field: ['Meadow', '#5d7b3c'], shade: ['Deep meadow', '#38532a'] }),
     paint: (x, y) => {
-      if (Math.hypot(x - 15, y - 11) < 2.6 || inRect(x, y, 14, 13, 16, 16)) return 'night'; // head and neck
-      if (inPoly(x, y, [[12, 15], [18, 15], [23, 17], [27, 14], [28, 17], [20, 21], [22, 30], [8, 30], [10, 21], [2, 17], [3, 14], [7, 17]])) return 'night';
-      if (inPoly(x, y, [[0, 33], [8, 28], [22, 28], [30, 33], [30, 36], [0, 36]])) return y > 32 ? 'night' : 'navy';
-      return ['pale', 'blue', 'aqua', 'royal'][sector(x, y, 15, 17, 20, 0.025) % 4];
+      // lamb, facing the shepherd
+      if (inPoly(x, y, [[17, 14], [19, 13], [20, 15], [20, 17], [18, 17], [16, 15]])) return 'face';
+      if (inPoly(x, y, [[19, 16], [21, 14], [25, 14], [27, 16], [27, 18], [25, 20], [21, 20], [19, 18]])) return 'fleece';
+      if (inRect(x, y, 21, 20, 22, 22) || inRect(x, y, 24, 20, 25, 22)) return 'face';
+      // shepherd and crook
+      if (inRect(x, y, 13, 4, 14, 22) || inRect(x, y, 14, 3, 16, 4) || inRect(x, y, 15, 4, 17, 5) || inRect(x, y, 16, 5, 17, 7)) return 'staff';
+      if (Math.hypot(x - 8, y - 6) < 2.3) return 'robe';
+      if (inPoly(x, y, [[7, 8], [10, 8], [13, 11], [13, 13], [11, 13], [12, 21], [4, 21], [6, 11]])) return 'robe';
+      if (inPoly(x, y, [[0, 20], [10, 20], [13, 23], [30, 21], [30, 24], [0, 24]])) return 'shade';
+      if (inPoly(x, y, [[0, 19], [16, 19], [20, 17], [30, 17], [30, 24], [0, 24]])) return 'field';
+      return y < 5 ? 'dusk' : y < 9 ? 'rose' : y < 13 ? 'peach' : 'honey';
     },
-    borders: [{ fabric: 'aqua', width: 1 }, { fabric: 'navy', width: 3 }], binding: 'navy' }
+    borders: [{ fabric: 'staff', width: 1 }, { fabric: 'robe', width: 3 }], binding: 'staff' }
 ];
 
 // ---- painting -> pieces ----
