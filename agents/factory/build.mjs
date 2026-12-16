@@ -22,7 +22,9 @@ export function finishedSize(spec) {
 
 export function cutList(spec) {
   const cuts = new Map();
-  const add = (fabric, w, h, count, use) => {
+  // w is always the longer side: quilters cut a strip the height of the short side, then cross-cut it.
+  const add = (fabric, a, b, count, use) => {
+    const w = Math.max(a, b), h = Math.min(a, b);
     const key = [fabric, w, h, use].join('|');
     const c = cuts.get(key) ?? { fabric, w, h, count: 0, use };
     c.count += count; cuts.set(key, c);
@@ -59,9 +61,7 @@ export function cutList(spec) {
 export function yardage(spec, cuts = cutList(spec)) {
   const inches = {};
   for (const c of cuts) {
-    // Turn each piece the way that wastes less length.
-    const options = [[c.w, c.h], [c.h, c.w]].filter(([w]) => w <= WOF).map(([w, h]) => Math.ceil(c.count / Math.floor(WOF / w)) * h);
-    inches[c.fabric] = (inches[c.fabric] ?? 0) + Math.min(...options);
+    inches[c.fabric] = (inches[c.fabric] ?? 0) + Math.ceil(c.count / Math.floor(WOF / c.w)) * c.h;
   }
   return Object.fromEntries(Object.entries(inches).map(([f, n]) => [f, up8(n * 1.15 / 36)])); // 15% allowance for mistakes and squaring
 }

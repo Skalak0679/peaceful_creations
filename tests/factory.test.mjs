@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { build } from '../agents/factory/build.mjs';
-import { verify, publishable, sewGoose, sewTriangles } from '../agents/factory/verify.mjs';
+import { verify, publishable, sewGoose, sewTriangles, straightSeams } from '../agents/factory/verify.mjs';
 
 const read = f => JSON.parse(fs.readFileSync(new URL(`../agents/factory/${f}`, import.meta.url), 'utf8'));
 const good = () => { const spec = read('patterns/_template.json'); return { spec, claim: build(spec) }; };
@@ -27,6 +27,12 @@ test('virtual sewing: textbook cuts come out right, wrong cuts are seen to fail'
   assert.match(sewGoose(6.5, 3.5, 3.25).join(), /does not cover|point lands/);
   for (const s of [1.5, 3, 4, 6]) assert.deepEqual(sewTriangles(s + 1, s), []);
   assert.match(sewTriangles(3.75, 3).join(), /too small to trim/);
+});
+
+test('a pinwheel of rectangles needs a partial seam, so it is rejected', () => {
+  const u = (x, y, w, h) => ({ x, y, w, h });
+  assert.equal(straightSeams([u(0, 0, 2, 1), u(2, 0, 1, 2), u(1, 2, 2, 1), u(0, 1, 1, 2), u(1, 1, 1, 1)]), false);
+  assert.equal(straightSeams([u(0, 0, 2, 1), u(0, 1, 1, 1), u(1, 1, 1, 1)]), true);
 });
 
 test('the checker does not borrow the builder code', () => {

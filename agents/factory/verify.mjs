@@ -39,6 +39,18 @@ export function sewTriangles(c, finished) {
   return errors;
 }
 
+// Can the block be sewn with straight seams only? It must split, again and again, along lines that cross no piece.
+export function straightSeams(units) {
+  if (units.length <= 1) return true;
+  for (const [at, size] of [['x', 'w'], ['y', 'h']]) {
+    for (const line of new Set(units.map(u => u[at]))) {
+      const before = units.filter(u => u[at] + u[size] <= line), after = units.filter(u => u[at] >= line);
+      if (before.length && after.length && before.length + after.length === units.length) return straightSeams(before) && straightSeams(after);
+    }
+  }
+  return false;
+}
+
 export function verify(spec, claim) {
   const errors = [], fail = m => errors.push(m);
   const needs = []; // every piece the sewing actually consumes: {fabric, w, h}
@@ -67,6 +79,7 @@ export function verify(spec, claim) {
     }
     if (filled.size !== block.cols * block.rows) fail(`${name}: block has gaps (${filled.size} of ${block.cols * block.rows} cells filled)`);
     if (block.cols !== block.rows) fail(`${name}: blocks must be square`);
+    if (!straightSeams(block.units)) fail(`${name}: cannot be sewn with straight seams`);
   }
   const wide = spec.layout[0].length;
   if (spec.layout.some(r => r.length !== wide)) fail('layout rows have different lengths');
