@@ -271,7 +271,7 @@
   var cfg = {
     kbUrl: script.getAttribute('data-kb') || script.src.replace(/[^\/?#]*(?:[?#].*)?$/, '') + 'pc-engage-kb.json',
     linkBase: (script.getAttribute('data-link-base') || '').replace(/\/$/, ''),
-    bottom: script.getAttribute('data-bottom') || '24px',
+    bottom: script.getAttribute('data-bottom') || '84px',
     side: script.getAttribute('data-side') === 'left' ? 'left' : 'right',
     startOpen: script.getAttribute('data-open') === 'true'
   };
